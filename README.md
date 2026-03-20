@@ -1,6 +1,6 @@
 # 蛊真人同道会（Demo）
 
-一个基于 **Node.js + Express + EJS + sql.js(SQLite)** 的论坛 Demo，已完成常见社区基础能力，适合作为个人 GitHub 展示项目。
+一个基于 **Node.js + Express + EJS + sql.js(SQLite)** 的论坛 Demo，已完成常见社区基础能力。
 
 ## 功能概览
 
@@ -101,13 +101,6 @@ npm start
    ├─ images/
    └─ uploads/avatars/
 ```
-
-## 发布到 GitHub 前建议
-
-- 将 `forum.db` 设为开发数据，必要时加入 `.gitignore`
-- 清理测试账号、测试帖子与本地上传头像
-- 可附上 2~4 张截图（首页 / 帖子页 / 个人页 / 管理后台）
-- 在仓库 About 中补充关键词：`express` `ejs` `sqlite` `forum` `demo`
 
 ## 🗺️ Roadmap
 
