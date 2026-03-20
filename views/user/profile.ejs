@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<div class="profile-page">
+  <div class="profile-card">
+    <img src="<%= profileUser.avatar || '/images/avatar-default.svg' %>" alt="" class="profile-avatar">
+    <h1><%= profileUser.username %></h1>
+    <% if (profileUser.bio) { %><p class="profile-bio"><%= profileUser.bio %></p><% } %>
+    <p class="profile-joined">入世于 <%= new Date(profileUser.created_at).toLocaleDateString('zh-CN') %></p>
+    <div class="profile-stats">
+      <span>立帖 <%= threadCount %></span>
+      <span>论道 <%= postCount %></span>
+    </div>
+    <% if (user && user.id === profileUser.id) { %>
+      <a href="/profile/edit" class="btn btn-primary">修订名帖</a>
+    <% } %>
+  </div>
+  <div class="profile-threads">
+    <h2>近期道帖</h2>
+    <% if (recentThreads.length === 0) { %>
+      <p class="empty">尚未留下道帖…</p>
+    <% } else { %>
+      <ul class="thread-mini-list">
+        <% recentThreads.forEach(function(t) { %>
+          <li><a href="/thread/<%= t.id %>"><%= t.title %></a> · <%= new Date(t.created_at).toLocaleDateString('zh-CN') %></li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

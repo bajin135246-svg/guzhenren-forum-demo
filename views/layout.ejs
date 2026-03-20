@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | 萌系论坛</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/forum" class="logo">🌸 萌系论坛</a>
+      <nav class="nav">
+        <a href="/forum">首页</a>
+        <a href="/search">搜索</a>
+        <% if (user) { %>
+          <a href="/profile">我的</a>
+          <a href="/logout">退出</a>
+        <% } else { %>
+          <a href="/login">登录</a>
+          <a href="/register">注册</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div class="flash flash-success"><%= success %></div>
+  <% } %>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="flash flash-error"><%= error %></div>
+  <% } %>
+
+  <main class="main-content">
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <p>🌸 萌系论坛 · 可爱二次元聚集地 · 用爱发电</p>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

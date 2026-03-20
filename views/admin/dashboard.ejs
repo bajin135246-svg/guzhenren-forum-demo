@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+<div class="admin-page">
+  <h1 class="page-title">🛡️ 天庭司律台</h1>
+  <nav class="admin-nav">
+    <a href="/admin" class="active">总览</a>
+    <a href="/admin/users">蛊师簿录</a>
+    <a href="/admin/boards">洞天版图</a>
+    <a href="/admin/threads">道帖巡检</a>
+  </nav>
+  <div class="admin-stats">
+    <div class="stat-card">
+      <span class="stat-num"><%= stats.users %></span>
+      <span class="stat-label">蛊师</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num"><%= stats.threads %></span>
+      <span class="stat-label">道帖</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num"><%= stats.posts %></span>
+      <span class="stat-label">论道</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num"><%= stats.boards %></span>
+      <span class="stat-label">洞天</span>
+    </div>
+  </div>
+  <div class="admin-section">
+    <h2>近期道帖</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>帖名</th>
+            <th>蛊师</th>
+            <th>洞天</th>
+            <th>状态</th>
+            <th>时刻</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentThreads.forEach(function(t) { %>
+            <tr>
+              <td><a href="/thread/<%= t.id %>"><%= t.title %></a></td>
+              <td><%= t.username %></td>
+              <td><a href="/forum/<%= t.board_slug %>"><%= t.board_name %></a></td>
+              <td>
+                <% if (t.is_pinned) { %><span class="badge pin">秘帖</span><% } %>
+                <% if (t.is_locked) { %><span class="badge lock">封禁</span><% } %>
+                <% if (!t.is_pinned && !t.is_locked) { %><span class="text-muted">—</span><% } %>
+              </td>
+              <td><%= new Date(t.created_at).toLocaleString('zh-CN') %></td>
+              <td>
+                <a href="/thread/<%= t.id %>" class="btn btn-small">阅帖</a>
+                <a href="/admin/threads" class="btn btn-small">巡检</a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="/admin/threads" class="btn btn-primary">进入道帖巡检</a></p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

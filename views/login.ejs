@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>入世验身</h1>
+    <p class="auth-sub">报上道号与秘钥，方可入同道会论道。</p>
+    <form action="/login" method="post" class="auth-form">
+      <label>道号</label>
+      <input type="text" name="username" required placeholder="填写你的道号" autofocus>
+      <label>秘钥</label>
+      <input type="password" name="password" required placeholder="填写秘钥">
+      <button type="submit" class="btn btn-primary">开门入世</button>
+    </form>
+    <p class="auth-link">尚未开窍？ <a href="/register">前往开窍</a></p>
+  </div>
+</div>
+<%- include('partials/footer') %>

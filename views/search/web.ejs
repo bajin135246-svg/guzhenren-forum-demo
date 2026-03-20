@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="search-web-page">
+  <div class="search-web-bar">
+    <span class="search-web-title">🌐 五域外探</span>
+    <% if (q) { %>
+      <span class="search-web-using">推演线索：<strong><%= q %></strong></span>
+      <a href="<%= iframeSrc %>" target="_blank" rel="noopener noreferrer" class="search-web-fallback">另开天窗观览 ↗</a>
+    <% } else { %>
+      <p class="search-web-empty">请先落下线索，再由「蛊界总览」启五域外探。</p>
+    <% } %>
+  </div>
+  <% if (iframeSrc) { %>
+    <iframe
+      src="<%= iframeSrc %>"
+      class="search-web-iframe"
+      title="五域外探结果"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+    ></iframe>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

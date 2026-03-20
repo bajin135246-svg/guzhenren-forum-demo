@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<div class="admin-page">
+  <h1 class="page-title">📌 洞天版图</h1>
+  <nav class="admin-nav">
+    <a href="/admin">总览</a>
+    <a href="/admin/users">蛊师簿录</a>
+    <a href="/admin/boards" class="active">洞天版图</a>
+    <a href="/admin/threads">道帖巡检</a>
+  </nav>
+  <div class="admin-section">
+    <% boards.forEach(function(b) { %>
+      <div class="admin-board-card">
+        <form action="/admin/boards/<%= b.id %>" method="post">
+          <div class="admin-form-row">
+            <label>徽记</label>
+            <input type="text" name="icon" value="<%= b.icon %>" style="width:4em">
+          </div>
+          <div class="admin-form-row">
+            <label>洞天名</label>
+            <input type="text" name="name" value="<%= b.name %>" required>
+          </div>
+          <div class="admin-form-row">
+            <label>标识 slug</label>
+            <input type="text" name="slug" value="<%= b.slug %>" required>
+          </div>
+          <div class="admin-form-row">
+            <label>洞天注解</label>
+            <input type="text" name="description" value="<%= b.description || '' %>">
+          </div>
+          <div class="admin-form-row">
+            <label>序位</label>
+            <input type="number" name="sort_order" value="<%= b.sort_order %>" min="0" style="width:5em">
+          </div>
+          <p class="admin-board-meta">道帖数：<%= b.thread_count %> · <a href="/forum/<%= b.slug %>">查看洞天</a></p>
+          <button type="submit" class="btn btn-primary">刻录</button>
+        </form>
+      </div>
+    <% }); %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

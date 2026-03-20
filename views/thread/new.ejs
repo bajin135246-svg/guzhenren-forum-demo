@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="thread-new">
+  <h1>✏️ 在 <%= board.name %> 立帖</h1>
+  <form action="/forum/<%= board.slug %>/thread/new" method="post" class="thread-form">
+    <label>帖名</label>
+    <input type="text" name="title" required placeholder="为你的论道拟一题目…" maxlength="100">
+    <label>帖文</label>
+    <textarea name="content" required rows="12" placeholder="写下你的蛊方、见闻或推演…"></textarea>
+    <button type="submit" class="btn btn-primary">落笔立帖</button>
+    <a href="/forum/<%= board.slug %>" class="btn btn-ghost">暂且作罢</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

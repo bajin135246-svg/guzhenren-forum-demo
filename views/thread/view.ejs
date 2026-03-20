@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<div class="thread-view">
+  <nav class="breadcrumb">
+    <a href="/forum">蛊界总览</a> → <a href="/forum/<%= thread.board_slug %>"><%= thread.board_name %></a> → <%= thread.title %>
+  </nav>
+  <article class="thread-main">
+    <div class="thread-head">
+      <h1><%= thread.title %></h1>
+      <div class="thread-meta">
+        <img src="<%= thread.avatar || '/images/avatar-default.svg' %>" alt="" class="avatar">
+        <span><strong><%= thread.username %></strong> · <%= new Date(thread.created_at).toLocaleString('zh-CN') %></span>
+        <span>阅览 <%= thread.view_count %> · 论道 <%= thread.reply_count %></span>
+        <% if (user && (user.id === thread.author_id || user.role === 'admin')) { %>
+          <a href="/thread/<%= thread.id %>/edit" class="btn btn-small">修订</a>
+        <% } %>
+      </div>
+    </div>
+    <div class="thread-body"><%- escapeHtml(thread.content).replace(/\n/g, '<br>') %></div>
+  </article>
+  <% posts.forEach(function(p) { %>
+    <div class="post-card">
+      <div class="post-side">
+        <img src="<%= p.avatar || '/images/avatar-default.svg' %>" alt="" class="avatar">
+        <a href="/user/<%= p.user_id %>" class="post-username"><%= p.username %></a>
+      </div>
+      <div class="post-content">
+        <span class="post-date"><%= new Date(p.created_at).toLocaleString('zh-CN') %></span>
+        <div class="post-body"><%- escapeHtml(p.content).replace(/\n/g, '<br>') %></div>
+      </div>
+    </div>
+  <% }); %>
+
+  <% if (user && !thread.is_locked) { %>
+    <div class="reply-box">
+      <h3>💬 续写见解</h3>
+      <form action="/thread/<%= thread.id %>/reply" method="post">
+        <textarea name="content" required rows="5" placeholder="留下你的见闻与推演…"></textarea>
+        <button type="submit" class="btn btn-primary">递上回帖</button>
+      </form>
+    </div>
+  <% } else if (!user) { %>
+    <p class="login-prompt">入世后方可论道～ <a href="/login">前往入世</a></p>
+  <% } %>
+
+  <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <a href="?page=<%= i %>" class="page-num <%= i === page ? 'active' : '' %>"><%= i %></a>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

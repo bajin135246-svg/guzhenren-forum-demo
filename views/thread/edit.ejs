@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="thread-edit">
+  <h1>✏️ 修订道帖</h1>
+  <form action="/thread/<%= thread.id %>/edit" method="post" class="thread-form">
+    <label>帖名</label>
+    <input type="text" name="title" required value="<%= thread.title %>" maxlength="100">
+    <label>帖文</label>
+    <textarea name="content" required rows="12"><%= thread.content %></textarea>
+    <button type="submit" class="btn btn-primary">保存推演</button>
+    <a href="/thread/<%= thread.id %>" class="btn btn-ghost">暂不修改</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

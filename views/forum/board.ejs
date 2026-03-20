@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<div class="board-page">
+  <div class="board-header">
+    <h1><%= board.icon %> <%= board.name %></h1>
+    <p><%= board.description %></p>
+    <% if (user) { %>
+      <a href="/forum/<%= board.slug %>/thread/new" class="btn btn-primary">✏️ 立帖论道</a>
+    <% } %>
+  </div>
+  <div class="thread-list">
+    <div class="thread-list-head">
+      <span>道帖</span>
+      <span>蛊师</span>
+      <span>论道/阅览</span>
+      <span>最后推演</span>
+    </div>
+    <% threads.forEach(function(t) { %>
+      <a href="/thread/<%= t.id %>" class="thread-row <%= t.is_pinned ? 'pinned' : '' %>">
+        <span class="thread-title">
+          <% if (t.is_pinned) { %><span class="badge pin">秘帖</span><% } %>
+          <%= t.title %>
+        </span>
+        <span class="thread-author">
+          <img src="<%= t.avatar || '/images/avatar-default.svg' %>" alt="" class="avatar-sm"> <%= t.username %>
+        </span>
+        <span class="thread-stats"><%= t.reply_count %> / <%= t.view_count %></span>
+        <span class="thread-date"><%= new Date(t.updated_at).toLocaleDateString('zh-CN') %></span>
+      </a>
+    <% }); %>
+  </div>
+  <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <a href="?page=<%= i %>" class="page-num <%= i === page ? 'active' : '' %>"><%= i %></a>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<div class="admin-page">
+  <h1 class="page-title">👥 蛊师簿录</h1>
+  <nav class="admin-nav">
+    <a href="/admin">总览</a>
+    <a href="/admin/users" class="active">蛊师簿录</a>
+    <a href="/admin/boards">洞天版图</a>
+    <a href="/admin/threads">道帖巡检</a>
+  </nav>
+  <div class="admin-section">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>道号</th>
+            <th>信笺</th>
+            <th>位阶</th>
+            <th>道帖/论道</th>
+            <th>入世时刻</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.id %></td>
+              <td><a href="/user/<%= u.id %>"><%= u.username %></a></td>
+              <td><%= u.email %></td>
+              <td><span class="badge <%= u.role === 'admin' ? 'admin' : '' %>"><%= u.role === 'admin' ? '司律使' : '蛊师' %></span></td>
+              <td><%= u.thread_count %> / <%= u.post_count %></td>
+              <td><%= new Date(u.created_at).toLocaleString('zh-CN') %></td>
+              <td>
+                <form action="/admin/users/<%= u.id %>/role" method="post" class="admin-inline-form">
+                  <select name="role">
+                    <option value="user" <%= u.role === 'user' ? 'selected' : '' %>>蛊师</option>
+                    <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>司律使</option>
+                  </select>
+                  <button type="submit" class="btn btn-small">刻录</button>
+                </form>
+                <form action="/admin/users/<%= u.id %>/delete" method="post" class="admin-inline-form" onsubmit="return confirm('确定将该蛊师除名？此操作会清除其道帖与论道记录。');">
+                  <button type="submit" class="btn btn-small btn-danger">除名</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

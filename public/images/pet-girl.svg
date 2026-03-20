@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 260" width="160" height="260">
+  <defs>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1b26"/>
+      <stop offset="100%" stop-color="#050510"/>
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb6d9"/>
+      <stop offset="100%" stop-color="#ff8fbf"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shadow -->
+  <ellipse cx="80" cy="246" rx="36" ry="10" fill="#000" opacity="0.15"/>
+
+  <!-- hair back -->
+  <path d="M32 70 Q20 150 40 220 Q55 245 70 246 L90 246 Q105 245 120 220 Q140 150 128 70 Z" fill="url(#hairGrad)"/>
+
+  <!-- body -->
+  <path d="M58 120 Q52 170 54 210 Q56 235 80 238 Q104 235 106 210 Q108 170 102 120 Z" fill="url(#dressGrad)"/>
+  <circle cx="80" cy="118" r="16" fill="#ffe6f2"/>
+
+  <!-- hair front -->
+  <path d="M40 70 Q40 40 80 32 Q120 40 120 70 Q118 100 110 110 Q100 94 80 92 Q60 94 50 110 Q42 100 40 70 Z" fill="url(#hairGrad)"/>
+
+  <!-- face -->
+  <circle cx="80" cy="82" r="20" fill="#ffe6f2"/>
+
+  <!-- eyes -->
+  <g fill="#222">
+    <ellipse cx="70" cy="80" rx="3.2" ry="4.4"/>
+    <ellipse cx="90" cy="80" rx="3.2" ry="4.4"/>
+  </g>
+  <circle cx="69.5" cy="79" r="1" fill="#fff"/>
+  <circle cx="89.5" cy="79" r="1" fill="#fff"/>
+
+  <!-- blush -->
+  <ellipse cx="68" cy="88" rx="4.5" ry="2.4" fill="#ffb3c6" opacity="0.65"/>
+  <ellipse cx="92" cy="88" rx="4.5" ry="2.4" fill="#ffb3c6" opacity="0.65"/>
+
+  <!-- mouth -->
+  <path d="M73 94 Q80 98 87 94" stroke="#e67aa3" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+  <!-- fringe -->
+  <path d="M60 68 Q80 58 100 68 Q96 60 90 56 Q84 60 80 58 Q76 60 70 56 Q64 60 60 68 Z" fill="url(#hairGrad)"/>
+
+  <!-- ribbon -->
+  <circle cx="80" cy="112" r="4" fill="#ffbfd9"/>
+  <path d="M72 112 L60 118 L72 106 Z" fill="#ffbfd9"/>
+  <path d="M88 112 L100 118 L88 106 Z" fill="#ffbfd9"/>
+
+  <!-- legs -->
+  <g stroke="#e69fbf" stroke-width="3" stroke-linecap="round">
+    <line x1="72" y1="212" x2="70" y2="238"/>
+    <line x1="88" y1="212" x2="90" y2="238"/>
+  </g>
+  <g fill="#fff">
+    <ellipse cx="69" cy="242" rx="6" ry="3"/>
+    <ellipse cx="91" cy="242" rx="6" ry="3"/>
+  </g>
+</svg>
+

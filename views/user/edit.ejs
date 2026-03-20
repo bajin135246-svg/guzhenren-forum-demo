@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<div class="profile-edit">
+  <h1>🪶 修订名帖</h1>
+  <form action="/profile/edit" method="post" class="auth-form" enctype="multipart/form-data">
+    <label>当前法相</label>
+    <img src="<%= user.avatar || '/images/avatar-default.svg' %>" alt="avatar" class="profile-avatar" style="width:72px;height:72px;margin-bottom:12px;">
+
+    <label>更换法相（头像）</label>
+    <input type="file" name="avatar" accept="image/*">
+
+    <label>道号签名</label>
+    <textarea name="bio" rows="4" placeholder="留下你的流派与来历…" maxlength="500"><%= user.bio || '' %></textarea>
+    <button type="submit" class="btn btn-primary">刻录完成</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

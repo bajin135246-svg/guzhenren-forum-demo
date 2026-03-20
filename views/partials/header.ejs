@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : '蛊真人同道会' %> | 蛊真人论坛</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/forum" class="logo">▌蛊真人 · 同道会</a>
+      <nav class="nav">
+        <a href="/forum">蛊界总览</a>
+        <a href="/search">搜蛊寻帖</a>
+        <% if (user) { %>
+          <% if (user.role === 'admin') { %><a href="/admin">天庭司律</a><% } %>
+          <a href="/profile">洞天福地</a>
+          <a href="/logout">退隐江湖</a>
+        <% } else { %>
+          <a href="/login">入世</a>
+          <a href="/register">开窍</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div class="flash flash-success"><%= success %></div>
+  <% } %>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="flash flash-error"><%= error %></div>
+  <% } %>
+  <main class="main-content">

@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>开窍立名</h1>
+    <p class="auth-sub">立下道号，留存信笺，铸成你的同道印记。</p>
+    <form action="/register" method="post" class="auth-form">
+      <label>道号</label>
+      <input type="text" name="username" required placeholder="2～20 字" minlength="2" maxlength="20">
+      <label>信笺</label>
+      <input type="email" name="email" required placeholder="用于寻回秘钥">
+      <label>秘钥</label>
+      <input type="password" name="password" required placeholder="至少 6 位">
+      <label>重誓秘钥</label>
+      <input type="password" name="password2" required placeholder="再誓一遍">
+      <button type="submit" class="btn btn-primary">立誓开窍</button>
+    </form>
+    <p class="auth-link">已入世？ <a href="/login">前往验身</a></p>
+  </div>
+</div>
+<%- include('partials/footer') %>

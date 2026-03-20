@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<div class="forum-home forum-home-with-bg">
+  <div class="home-search-hero">
+    <p class="home-search-logo">蛊真人 · 同道会</p>
+    <form action="/search" method="get" class="home-search-form" role="search" id="home-search-form">
+      <input type="text" name="q" class="home-search-input" placeholder="搜秘闻、搜流派、搜杀招…" autocomplete="off" aria-label="搜索" id="home-search-query">
+      <button type="submit" class="home-search-btn home-search-btn-inner" aria-label="站内搜索">🔍 洞天</button>
+      <button type="button" class="home-search-btn home-search-btn-web" id="home-search-web" aria-label="全网搜索（必应）">🌐 五域</button>
+    </form>
+    <p class="home-search-hint">洞天：同道会帖文检索 · 五域：外界情报检索</p>
+  </div>
+  <h1 class="page-title">五域两天 · 论道台</h1>
+  <p class="home-subtitle">“人是万物之灵，蛊是天地真精。”</p>
+  <div class="board-list">
+    <% boards.forEach(function(b) { %>
+      <a href="/forum/<%= b.slug %>" class="board-card">
+        <span class="board-icon"><%= b.icon %></span>
+        <div class="board-info">
+          <h2><%= b.name %></h2>
+          <p><%= b.description %></p>
+          <span class="board-meta"><%= b.thread_count %> 主题</span>
+          <% if (b.last_thread_title) { %>
+            <span class="board-last">最新: <%= b.last_thread_title.slice(0, 20) %><%= b.last_thread_title.length > 20 ? '…' : '' %></span>
+          <% } %>
+        </div>
+      </a>
+    <% }); %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

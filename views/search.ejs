@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<div class="search-page">
+  <h1>🔍 索引天机</h1>
+  <form action="/search" method="get" class="search-form">
+    <input type="text" name="q" value="<%= q %>" placeholder="检索帖名、帖文、流派线索…">
+    <button type="submit" class="btn btn-primary">起盘推演</button>
+  </form>
+  <% if (typeof results !== 'undefined' && results.length > 0) { %>
+    <div class="search-results">
+      <% results.forEach(function(t) { %>
+        <a href="/thread/<%= t.id %>" class="search-result-item">
+          <strong><%= t.title %></strong>
+          <span><%= t.board_name %> · <%= t.username %> · 论道 <%= t.reply_count %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } else if (q) { %>
+    <p class="empty">此线索尚无回响。</p>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

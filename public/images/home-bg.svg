@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe9f4"/>
+      <stop offset="50%" stop-color="#ffeef8"/>
+      <stop offset="100%" stop-color="#e6f3ff"/>
+    </linearGradient>
+    <linearGradient id="hillPink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb6c9"/>
+      <stop offset="100%" stop-color="#ff9ec4"/>
+    </linearGradient>
+    <linearGradient id="hillPurple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4c6ff"/>
+      <stop offset="100%" stop-color="#f0c6ff"/>
+    </linearGradient>
+    <linearGradient id="hillBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c5e4ff"/>
+      <stop offset="100%" stop-color="#add8ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+
+  <!-- soft circles -->
+  <circle cx="260" cy="180" r="90" fill="#fff" opacity="0.35"/>
+  <circle cx="1180" cy="160" r="120" fill="#fff" opacity="0.28"/>
+  <circle cx="980" cy="260" r="70" fill="#fff" opacity="0.22"/>
+
+  <!-- distant hills -->
+  <path d="M0 520 Q 260 460 520 500 T 1040 480 T 1440 520 L1440 900 L0 900 Z"
+        fill="url(#hillBlue)" opacity="0.6"/>
+
+  <!-- mid hills -->
+  <path d="M0 560 Q 240 520 480 550 T 960 540 T 1440 580 L1440 900 L0 900 Z"
+        fill="url(#hillPurple)" opacity="0.7"/>
+
+  <!-- front hills -->
+  <path d="M0 620 Q 220 580 440 610 T 880 640 T 1440 650 L1440 900 L0 900 Z"
+        fill="url(#hillPink)" opacity="0.9"/>
+
+  <!-- small stars / sparkles -->
+  <g fill="#ffb3d9" opacity="0.8">
+    <circle cx="180" cy="120" r="3"/>
+    <circle cx="220" cy="220" r="2.5"/>
+    <circle cx="320" cy="140" r="2"/>
+    <circle cx="760" cy="120" r="2.5"/>
+    <circle cx="820" cy="210" r="2"/>
+    <circle cx="1040" cy="110" r="3"/>
+    <circle cx="1180" cy="230" r="2.5"/>
+  </g>
+
+  <!-- clouds -->
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M260 260c30 0 54 18 54 40s-24 40-54 40h-90c-24 0-44-16-44-36 0-18 14-32 34-35 6-21 30-37 56-37 24 0 44 11 50 28z"/>
+    <path d="M1040 260c32 0 58 19 58 42s-26 42-58 42h-94c-26 0-46-17-46-38 0-19 15-34 36-37 6-22 32-39 60-39 26 0 48 12 54 30z"/>
+  </g>
+</svg>
+
