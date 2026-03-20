@@ -49,7 +49,7 @@ async function start() {
   });
 
   app.listen(PORT, () => {
-    console.log(`\n🌸 可爱二次元论坛已启动: http://localhost:${PORT}\n`);
+    console.log(`\n蛊真人同道会已启动: http://localhost:${PORT}\n`);
   });
 }
 
